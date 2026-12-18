@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/content/site";
+import { site, whatsappHref } from "@/content/site";
 import { Mark } from "./icons";
 import { LiveClock } from "./live-clock";
 
@@ -14,9 +14,9 @@ export function SiteFooter() {
               codato<span className="text-signal">.</span>dev
             </span>
           </div>
-          <p className="mt-4 max-w-sm text-sm text-ink-2">
-            Feito em Umuarama com Next.js 16, React 19 e Tailwind 4. Servido como arquivos estáticos, sem
-            rastreador e sem cookie.
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-2">
+            Infraestrutura que funciona. Software que resolve. Feito em Umuarama com Next.js 16, React 19 e Tailwind 4
+            — estático, sem rastreador e sem cookie.
           </p>
         </div>
 
@@ -24,17 +24,25 @@ export function SiteFooter() {
           <div>
             <p className="label mb-3">Site</p>
             <ul className="space-y-2">
-              <li><Link className="link-u" href="/#projetos">Projetos</Link></li>
-              <li><Link className="link-u" href="/projetos/">Índice completo</Link></li>
+              <li><Link className="link-u" href="/#servicos">Serviços</Link></li>
+              <li><Link className="link-u" href="/#cases">Cases</Link></li>
+              <li><Link className="link-u" href="/sobre/">Sobre</Link></li>
+              <li><Link className="link-u" href="/ensino/">Ensino &amp; pesquisa</Link></li>
+              <li><Link className="link-u" href="/projetos/">Índice de projetos</Link></li>
               <li><Link className="link-u" href="/notas/">Notas</Link></li>
               <li><Link className="link-u" href="/notas/colofao/">Colofão</Link></li>
             </ul>
           </div>
           <div>
-            <p className="label mb-3">Em outro lugar</p>
+            <p className="label mb-3">Contato</p>
             <ul className="space-y-2">
-              <li><a className="link-u" href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li>
+                <a className="link-u" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                </a>
+              </li>
               <li><a className="link-u" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a className="link-u" href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
               <li><a className="link-u" href="/notas/feed.xml">RSS das notas</a></li>
             </ul>
           </div>

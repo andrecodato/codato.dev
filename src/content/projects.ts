@@ -1,5 +1,5 @@
-// Projetos. Os marcados com `featured` ganham card na home e página própria
-// em /projetos/<slug>/. Os demais aparecem no índice.
+// Os marcados com `featured` ganham card na home; os que têm `study`
+// ganham página própria em /projetos/<slug>/. Os demais aparecem no índice.
 
 export type Status = "ativo" | "no-ar" | "pausado" | "planejado" | "concluido";
 export type Area = "Infra" | "Web" | "IA" | "Games" | "Ensino" | "Maker" | "Design";
@@ -14,7 +14,7 @@ export const statusLabel: Record<Status, string> = {
 
 export const areas: Area[] = ["Infra", "Web", "IA", "Games", "Ensino", "Maker", "Design"];
 
-export type Glyph = "brain" | "cluster" | "blocks" | "wave" | "swarm" | "shield";
+export type Glyph = "brain" | "cluster" | "ledger" | "blocks" | "wave" | "swarm" | "shield";
 
 export interface Project {
   slug: string;
@@ -43,9 +43,9 @@ export const projects: Project[] = [
   {
     slug: "inovabrain",
     title: "Inovabrain",
-    kicker: "O cérebro do laboratório",
+    kicker: "Do pedido ao servidor pronto",
     summary:
-      "Portal interno do InovaTECH: cadastro institucional, times, projetos, Kanban, roadmap, gamificação e inventário. Projeto aprovado pede infraestrutura e recebe um container no Proxmox, provisionado por Terraform.",
+      "Portal interno do InovaTECH que transforma um projeto de aluno aprovado em container no Proxmox, provisionado por Terraform — sem ninguém criar VM na mão.",
     year: "2026",
     status: "ativo",
     areas: ["Web", "Infra"],
@@ -54,7 +54,6 @@ export const projects: Project[] = [
     glyph: "brain",
     role: "Idealizador, arquiteto e mantenedor. Revisa e aprova os PRs da equipe.",
     metrics: [
-      { value: "147", label: "commits na main" },
       { value: "LXC", label: "sob demanda, via Terraform" },
       { value: "SSO", label: "OIDC próprio para o Grafana" },
     ],
@@ -90,7 +89,7 @@ export const projects: Project[] = [
     title: "PVE-Inovatech",
     kicker: "O cluster que segura o lab",
     summary:
-      "Três nós Proxmox VE com o site do laboratório, o Inovabrain, a monitoração, o túnel Cloudflare, os servidores de jogos e os ambientes dos alunos. Substituiu a antiga nuvem OpenStack.",
+      "Substituiu a antiga nuvem OpenStack por três nós Proxmox VE: site do laboratório, Inovabrain, monitoração, túnel Cloudflare, jogos e ambientes de alunos no mesmo cluster.",
     year: "2026",
     status: "ativo",
     areas: ["Infra"],
@@ -99,9 +98,9 @@ export const projects: Project[] = [
     glyph: "cluster",
     role: "Administra o cluster e a rede do laboratório.",
     metrics: [
+      { value: "0", label: "portas abertas para publicar serviço" },
       { value: "3", label: "nós Proxmox" },
       { value: "1", label: "túnel para todos os serviços públicos" },
-      { value: "0", label: "portas abertas para publicar serviço" },
     ],
     study: {
       context:
@@ -124,6 +123,46 @@ export const projects: Project[] = [
       ],
     },
   },
+  // TODO(revisar): contexto, papel e decisões deste case foram derivados do
+  // resumo existente do projeto. Confirmar os detalhes antes de divulgar.
+  {
+    slug: "sistema-de-negocios",
+    title: "Sistema de negócios",
+    kicker: "Software que acompanha a operação",
+    summary:
+      "Orçamentos, financeiro e agendamento de uma operação real migrando de HTML/JS puro para Next.js, módulo a módulo, com conciliação bancária por OFX e PDF.",
+    year: "2026",
+    status: "ativo",
+    areas: ["Web"],
+    stack: ["Next.js", "TypeScript", "PostgreSQL"],
+    featured: true,
+    glyph: "ledger",
+    role: "Desenvolvedor responsável pela migração e evolução do sistema.",
+    metrics: [
+      { value: "3", label: "módulos: orçamento, financeiro e agendamento" },
+      { value: "OFX", label: "conciliação bancária" },
+      { value: "PDF", label: "documentos gerados pelo sistema" },
+    ],
+    study: {
+      context:
+        "Orçamentos, financeiro e agendamento nasceram como uma aplicação em HTML e JavaScript puro. Em vez de reescrever tudo de uma vez, a migração para Next.js acontece módulo a módulo, no padrão strangler fig: o sistema novo entra no ar ao lado do antigo e assume uma parte da operação de cada vez.",
+      built: [
+        "Migração incremental de HTML/JS puro para Next.js, um módulo por vez.",
+        "Orçamentos, financeiro e agendamento no mesmo sistema.",
+        "Conciliação bancária a partir de arquivos OFX.",
+        "Geração de documentos em PDF.",
+      ],
+      architecture: [
+        { layer: "Interface", detail: "Next.js + TypeScript" },
+        { layer: "Dados", detail: "PostgreSQL" },
+        { layer: "Integrações", detail: "Leitura de extrato OFX e geração de PDF" },
+      ],
+      decisions: [
+        "Trocar o sistema por partes, mantendo o legado no ar enquanto cada módulo novo assume a sua parte.",
+        "Conciliação bancária via OFX, o formato que os bancos já exportam, em vez de digitação manual do extrato.",
+      ],
+    },
+  },
   {
     slug: "umucraft",
     title: "Umucraft Minerama",
@@ -134,7 +173,6 @@ export const projects: Project[] = [
     status: "ativo",
     areas: ["Games", "Infra", "Web"],
     stack: ["Java 25", "Paper 26.3", "Velocity", "PostgreSQL 17", "Gradle", "Astro 5", "NestJS 11", "Electron", "Docker", "GitHub Actions"],
-    featured: true,
     glyph: "blocks",
     role: "Criador, desenvolvedor dos plugins e da infraestrutura, administrador da comunidade.",
     metrics: [
@@ -178,7 +216,6 @@ export const projects: Project[] = [
     status: "ativo",
     areas: ["IA", "Ensino"],
     stack: ["Python", "Piper", "XTTS", "Whisper", "HyperFrames", "GSAP", "Three.js", "ffmpeg", "Playwright", "ROCm"],
-    featured: true,
     glyph: "wave",
     role: "Criador do canal, dos roteiros e do pipeline.",
     metrics: [
@@ -211,7 +248,6 @@ export const projects: Project[] = [
     status: "pausado",
     areas: ["Infra", "Maker", "IA"],
     stack: ["Debian 12", "Docker Swarm", "Bash", "Ollama"],
-    featured: true,
     glyph: "swarm",
     role: "Idealizou e montou o cluster.",
     metrics: [
@@ -243,7 +279,6 @@ export const projects: Project[] = [
     status: "ativo",
     areas: ["IA"],
     stack: ["Docker", "LLM via OpenRouter", "WhatsApp", "YAML"],
-    featured: true,
     glyph: "shield",
     role: "Criador. Repositório privado.",
     study: {
@@ -273,17 +308,6 @@ export const projects: Project[] = [
     areas: ["Web", "Design"],
     stack: ["HTML", "CSS", "Three.js"],
     links: [{ label: "inovatech.unipar.br", href: "https://inovatech.unipar.br" }],
-  },
-  {
-    slug: "sistema-de-negocios",
-    title: "Sistema de negócios",
-    kicker: "Strangler Fig na prática",
-    summary:
-      "Orçamentos, financeiro e agendamento migrando de HTML/JS puro para Next.js, módulo a módulo, com conciliação bancária por OFX e PDF.",
-    year: "2026",
-    status: "ativo",
-    areas: ["Web"],
-    stack: ["Next.js", "TypeScript", "PostgreSQL"],
   },
   {
     slug: "govtarefas",
@@ -374,6 +398,7 @@ export const projects: Project[] = [
 ];
 
 export const featured = projects.filter((p) => p.featured);
+export const caseStudies = projects.filter((p) => p.study);
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

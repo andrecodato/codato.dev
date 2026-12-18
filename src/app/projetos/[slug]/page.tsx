@@ -3,14 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { featured, getProject } from "@/content/projects";
+import { caseStudies, getProject } from "@/content/projects";
+import { after, before } from "@/content/lab";
+import { whatsappHref } from "@/content/site";
 import { ProjectGlyph } from "@/components/glyphs";
+import { ClusterMap } from "@/components/cluster-map";
+import { WhatsAppIcon } from "@/components/icons";
 import { Chip, StatusPill } from "@/components/ui";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return featured.map((p) => ({ slug: p.slug }));
+  return caseStudies.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/projetos/[slug]">): Promise<Metadata> {
@@ -28,20 +32,20 @@ export async function generateMetadata({ params }: PageProps<"/projetos/[slug]">
 export default async function ProjectPage({ params }: PageProps<"/projetos/[slug]">) {
   const { slug } = await params;
   const p = getProject(slug);
-  if (!p || !p.featured) notFound();
+  if (!p || !p.study) notFound();
 
-  const i = featured.findIndex((f) => f.slug === p.slug);
-  const next = featured[(i + 1) % featured.length];
+  const i = caseStudies.findIndex((f) => f.slug === p.slug);
+  const next = caseStudies[(i + 1) % caseStudies.length];
   const s = p.study;
 
   return (
     <article className="pb-24">
       <div className="container-x pt-10 md:pt-14">
         <div className="flex items-center justify-between gap-4">
-          <Link href="/#projetos" className="label inline-flex items-center gap-2 text-ink transition-colors hover:text-signal">
-            <ArrowLeft className="size-3.5" /> Projetos
+          <Link href="/#cases" className="label inline-flex items-center gap-2 text-ink transition-colors hover:text-signal">
+            <ArrowLeft className="size-3.5" /> Cases
           </Link>
-          <span className="label">P-{String(i + 1).padStart(2, "0")} de {String(featured.length).padStart(2, "0")}</span>
+          <span className="label">P-{String(i + 1).padStart(2, "0")} de {String(caseStudies.length).padStart(2, "0")}</span>
         </div>
 
         <header className="mt-10 grid gap-10 border-b border-line pb-12 lg:grid-cols-12">
@@ -98,7 +102,7 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
         </header>
 
         {p.metrics && (
-          <dl className="grid border-b border-line sm:grid-cols-3">
+          <dl className={`grid border-b border-line ${p.metrics.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
             {p.metrics.map((m, k) => (
               <div key={m.label} className={`py-7 sm:px-6 ${k === 0 ? "sm:pl-0" : "border-t border-line sm:border-l sm:border-t-0"}`}>
                 <dt className="sr-only">{m.label}</dt>
@@ -119,6 +123,18 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
                     <li key={t}><Chip>{t}</Chip></li>
                   ))}
                 </ul>
+                <div className="mt-8 border-t border-line pt-5">
+                  <p className="text-sm leading-relaxed text-ink-2">Precisa de algo parecido?</p>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex h-10 items-center gap-2 rounded-full bg-ink pl-4 pr-3.5 text-sm font-medium text-paper transition-colors hover:bg-signal hover:text-white"
+                  >
+                    Pedir orçamento
+                    <WhatsAppIcon className="size-4" />
+                  </a>
+                </div>
               </div>
             </aside>
 
@@ -185,6 +201,51 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
               )}
             </div>
           </div>
+        )}
+
+        {p.slug === "pve-inovatech" && (
+          <>
+            <section className="reveal mt-16 border-t border-ink pt-5">
+              <h2 className="label text-signal">Antes → agora</h2>
+              <div className="mt-5 grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
+                <div className="rounded-2xl border border-dashed border-line p-5 md:p-6">
+                  <p className="label">{before.label}</p>
+                  <p className="mt-2 text-2xl font-semibold tracking-tight text-mute line-through decoration-signal decoration-2 md:text-3xl">
+                    {before.title}
+                  </p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{before.detail}</p>
+                </div>
+                <div className="flex items-center justify-center text-signal">
+                  <ArrowRight className="size-6 rotate-90 md:rotate-0" strokeWidth={1.5} />
+                </div>
+                <div className="rounded-2xl border border-ink p-5 md:p-6">
+                  <p className="label text-ink">{after.label}</p>
+                  <p className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">{after.title}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{after.detail}</p>
+                </div>
+              </div>
+            </section>
+
+            <section className="reveal mt-12 border-t border-ink pt-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="label text-signal">O cluster por dentro</h2>
+                <p className="label">3 nós · ambiente real do laboratório</p>
+              </div>
+              <div className="mt-5">
+                <ClusterMap />
+              </div>
+            </section>
+            <Link
+              href="/projetos/chromecluster/"
+              className="group mt-4 flex items-center justify-between gap-4 rounded-2xl border border-line bg-paper-2 px-5 py-4 transition-colors hover:border-ink"
+            >
+              <p className="text-[15px] leading-relaxed text-ink-2">
+                <span className="label mr-2 text-ink">Do mesmo lab</span>
+                ~100 Chromebooks reaproveitados como nós de um Docker Swarm, configurados por um script.
+              </p>
+              <ArrowUpRight className="size-4 shrink-0 text-mute transition-colors group-hover:text-signal" />
+            </Link>
+          </>
         )}
       </div>
 

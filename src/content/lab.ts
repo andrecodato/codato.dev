@@ -70,20 +70,3 @@ export const after = {
   title: "Proxmox VE",
   detail: "Três nós, templates, Terraform e um túnel Cloudflare. Mais simples de operar e de ensinar.",
 };
-
-export const priorities = ["Impressora 3D", "Inovabrain", "OPNsense", "Proxmox"];
-
-export const vision = [
-  { title: "Lab cheio", text: "Alunos ocupando o laboratório com projeto de verdade." },
-  { title: "Estágio de verdade", text: "Vagas para alunos desempregados aprenderem operando serviço real." },
-  { title: "Prédio próprio", text: "Um espaço só do InovaTECH." },
-  { title: "Robótica", text: "Desenvolver robótica dentro do laboratório." },
-  { title: "Uma distro Linux", text: "Uma distribuição Linux desenvolvida no lab." },
-  { title: "Pesquisa publicada", text: "Artigos sobre IA publicados pelo laboratório." },
-];
-
-export const ops = [
-  "Gestão do lab no Notion: ordens de serviço, fornecedores, compras, clientes, equipe e relatórios.",
-  "Pentest dos próprios serviços com o METATRON, com uma oficina de pentest no horizonte.",
-  "Brandbook e logo do lab: um robô assimétrico nas cores da UNIPAR.",
-];

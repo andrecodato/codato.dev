@@ -8,11 +8,11 @@ type Kind = "core" | "hub" | "node";
 type GNode = { id: string; label: string; kind: Kind; note: string; href?: string };
 
 const NODES: GNode[] = [
-  { id: "me", label: "André", kind: "core", note: "Dev, infraestrutura, IA e educação.", href: "/#agora" },
-  { id: "lab", label: "InovaTECH", kind: "hub", note: "O laboratório de tecnologia da UNIPAR.", href: "/#laboratorio" },
-  { id: "unipar", label: "UNIPAR", kind: "hub", note: "Graduação, extensão e o caminho para a docência.", href: "/#ensino" },
-  { id: "casa", label: "Homelab", kind: "hub", note: "Ryzen + RX 6700 XT, PowerEdge T410, Raspberry Pi.", href: "/#alem" },
-  { id: "tribo", label: "Comunidades", kind: "hub", note: "Umucraft, IdleCampinho e o grupo do Campinho.", href: "/#alem" },
+  { id: "me", label: "André", kind: "core", note: "Dev, infraestrutura, software e educação.", href: "/sobre/" },
+  { id: "lab", label: "InovaTECH", kind: "hub", note: "O laboratório de tecnologia da UNIPAR.", href: "/projetos/pve-inovatech/" },
+  { id: "unipar", label: "UNIPAR", kind: "hub", note: "Graduação, extensão e o caminho para a docência.", href: "/ensino/" },
+  { id: "casa", label: "Homelab", kind: "hub", note: "Ryzen + RX 6700 XT, PowerEdge T410, Raspberry Pi.", href: "/sobre/#fora-do-terminal" },
+  { id: "tribo", label: "Comunidades", kind: "hub", note: "Umucraft, IdleCampinho e o grupo do Campinho.", href: "/sobre/#fora-do-terminal" },
   { id: "pve", label: "PVE-Inovatech", kind: "node", note: "Cluster Proxmox de três nós.", href: "/projetos/pve-inovatech/" },
   { id: "brain", label: "Inovabrain", kind: "node", note: "Portal do lab: projetos, Kanban e LXC sob demanda.", href: "/projetos/inovabrain/" },
   { id: "chrome", label: "ChromeCluster", kind: "node", note: "~100 Chromebooks num Docker Swarm.", href: "/projetos/chromecluster/" },
@@ -21,18 +21,18 @@ const NODES: GNode[] = [
   { id: "tunnel", label: "Túnel CF", kind: "node", note: "Um cloudflared para todos os *.codato.dev." },
   { id: "trofeu", label: "Troféu 3D", kind: "node", note: "OpenSCAD + Ender 3, PLA preto, branco e vermelho." },
   { id: "brand", label: "Brandbook", kind: "node", note: "Robô assimétrico nas cores da UNIPAR." },
-  { id: "oficinas", label: "Oficinas", kind: "node", note: "Docker na Prática e Git & GitHub.", href: "/#ensino" },
+  { id: "oficinas", label: "Oficinas", kind: "node", note: "Docker na Prática e Git & GitHub.", href: "/ensino/" },
   { id: "bolinha", label: "Bolinha Wars", kind: "node", note: "Multiplayer em Socket.io usado na oficina." },
   { id: "ads", label: "ADS", kind: "node", note: "Análise e Desenvolvimento de Sistemas, reta final." },
   { id: "pacex", label: "PACEX", kind: "node", note: "Extensão: segurança digital e lixo eletrônico." },
-  { id: "risco", label: "Risco de IA", kind: "node", note: "Pesquisa a partir de Yampolskiy, rumo ao mestrado.", href: "/#ensino" },
+  { id: "risco", label: "Risco de IA", kind: "node", note: "Pesquisa a partir de Yampolskiy, rumo ao mestrado.", href: "/ensino/" },
   { id: "nota", label: "Nota100%", kind: "node", note: "Pipeline local de vídeos educativos.", href: "/projetos/nota100/" },
   { id: "gpu", label: "RX 6700 XT", kind: "node", note: "Modelos locais (ROCm) e render de vídeo." },
   { id: "tiri", label: "Tiriricatron", kind: "node", note: "Bot de IA desenhado contra prompt injection.", href: "/projetos/tiriricatron/" },
   { id: "umu", label: "Umucraft", kind: "node", note: "Rede Minecraft com ~80 jogadores.", href: "/projetos/umucraft/" },
   { id: "launcher", label: "Launcher", kind: "node", note: "Electron, mods sincronizados por manifest." },
   { id: "idle", label: "IdleCampinho", kind: "node", note: "Jogo autoral numa VPS própria." },
-  { id: "porao", label: "O Porão", kind: "node", note: "Sócio da hamburgueria, 2022–2026." },
+  { id: "porao", label: "O Porão", kind: "node", note: "Sócio da hamburgueria, 2022–2026.", href: "/sobre/#trajetoria" },
   { id: "rabisco", label: "RABISCO", kind: "node", note: "Grindcore experimental." },
 ];
 

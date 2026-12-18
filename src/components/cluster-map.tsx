@@ -27,7 +27,7 @@ export function ClusterMap() {
           <div key={node.name} className="bg-paper-2 p-5">
             <div className="flex items-baseline justify-between">
               <p className="font-mono text-2xl font-medium tracking-tight">{node.name}</p>
-              <p className="label">{node.guests.length} guests</p>
+              <p className="label">{node.guests.length} {node.guests.length === 1 ? "guest" : "guests"}</p>
             </div>
             <p className="mt-1 font-serif text-[15px] italic text-ink-2">{node.note}</p>
 

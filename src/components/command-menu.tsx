@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, CornerDownLeft, Search } from "lucide-react";
-import { featured } from "@/content/projects";
-import { site } from "@/content/site";
+import { caseStudies } from "@/content/projects";
+import { site, whatsappHref } from "@/content/site";
 import { setTheme } from "./theme-toggle";
 
 type Action =
@@ -27,18 +27,16 @@ const ITEMS: Item[] = [
   ...(
     [
       ["/#inicio", "Início"],
-      ["/#agora", "Agora"],
-      ["/#projetos", "Projetos"],
-      ["/#laboratorio", "Laboratório"],
-      ["/#ensino", "Ensino e pesquisa"],
-      ["/#trajetoria", "Trajetória"],
-      ["/#stack", "Stack"],
+      ["/#cases", "Cases"],
+      ["/#servicos", "Serviços"],
+      ["/sobre/", "Sobre"],
+      ["/ensino/", "Ensino e pesquisa"],
       ["/#contato", "Contato"],
       ["/projetos/", "Índice de projetos"],
       ["/notas/", "Notas"],
     ] as const
   ).map(([href, label]) => ({ id: href, group: "Ir para", label, action: { kind: "go", href } as Action })),
-  ...featured.map((p) => ({
+  ...caseStudies.map((p) => ({
     id: p.slug,
     group: "Projetos",
     label: p.title,
@@ -46,6 +44,7 @@ const ITEMS: Item[] = [
     keywords: p.stack.join(" "),
     action: { kind: "go", href: `/projetos/${p.slug}/` } as Action,
   })),
+  { id: "whatsapp", group: "Links", label: "Pedir orçamento no WhatsApp", hint: "wa.me", keywords: "contato orçamento proposta", action: { kind: "open", href: whatsappHref } },
   { id: "gh", group: "Links", label: "GitHub", hint: "github.com/andrecodato", action: { kind: "open", href: site.links.github } },
   { id: "in", group: "Links", label: "LinkedIn", hint: "in/andrecodato", action: { kind: "open", href: site.links.linkedin } },
   { id: "theme", group: "Ações", label: "Alternar tema", keywords: "claro escuro dark light", action: { kind: "theme" } },
@@ -152,7 +151,7 @@ export function CommandMenu() {
             setActive(0);
           }}
           onKeyDown={onInputKey}
-          placeholder="Para onde? Projetos, seções, links…"
+          placeholder="Para onde? Seções, cases, links…"
           className="h-14 w-full bg-transparent text-[15px] outline-none placeholder:text-mute"
           role="combobox"
           aria-expanded="true"
@@ -218,9 +217,8 @@ export function CommandButton({ className = "" }: { className?: string }) {
       aria-label="Abrir paleta de comandos"
     >
       <Search className="size-3.5" strokeWidth={2} />
-      <span className="pr-1 lg:hidden">Menu</span>
-      <span className="hidden lg:inline">Buscar</span>
-      <kbd className="label hidden rounded-full border border-line px-1.5 py-px normal-case tracking-normal group-hover:border-ink/30 lg:inline">
+      <span>Buscar</span>
+      <kbd className="label hidden rounded-full border border-line px-1.5 py-px normal-case tracking-normal group-hover:border-ink/30 xl:inline">
         Ctrl K
       </kbd>
     </button>

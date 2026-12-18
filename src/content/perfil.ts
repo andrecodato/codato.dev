@@ -1,4 +1,17 @@
-// Ensino, trajetória, stack e o que fica fora do terminal.
+// Formação, trajetória, stack e o que fica fora do terminal (página /sobre).
+
+export const agora = {
+  items: [
+    { tag: "Lab", text: "À frente da reestruturação do InovaTECH: rede, cluster, gestão e equipe." },
+    { tag: "Código", text: "Evoluindo o Inovabrain: pedidos de infraestrutura, SSO e gamificação." },
+    { tag: "Infra", text: "Monitoração do cluster com InfluxDB + Grafana e firewall OPNsense." },
+    { tag: "Faculdade", text: "Fechando ADS na UNIPAR e escolhendo a pós." },
+    { tag: "Pesquisa", text: "Lendo Roman Yampolskiy sobre risco existencial da IA, como treino para o mestrado." },
+    { tag: "Canal", text: "Renderizando episódios do Nota100% na RX 6700 XT." },
+    { tag: "Maker", text: "Modelando o troféu do lab em OpenSCAD para a Ender 3." },
+  ],
+  paused: "ChromeCluster e IdleCampinho em pausa até as férias.",
+};
 
 export const ensino = {
   goal:
@@ -72,8 +85,8 @@ export const trajetoria = [
   },
   {
     when: "Nov 2026",
-    title: "De volta ao InovaTECH, agora na liderança",
-    text: "Ainda estagiário, mas à frente da reestruturação: cluster Proxmox, Inovabrain, rede, gestão e equipe.",
+    title: "De volta ao InovaTECH, à frente da reestruturação técnica",
+    text: "Responsável pela reestruturação do laboratório: cluster Proxmox, Inovabrain, rede, gestão e equipe.",
     current: true,
   },
   {
@@ -111,7 +124,7 @@ export const alem = [
   {
     tag: "Negócios",
     title: "O Porão",
-    text: "Sócio de uma hamburgueria artesanal de 2022 a 2026: operação, fornecedor, caixa e marca.",
+    text: "Hamburgueria artesanal em Umuarama, sociedade de 2022 a 2026 — onde aprendi a ler caixa, escala e gente.",
   },
   {
     tag: "Música",
