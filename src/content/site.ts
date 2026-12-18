@@ -12,8 +12,7 @@ export const site = {
   timezone: "America/Sao_Paulo",
   updated: "dezembro de 2026",
   // WhatsApp no formato internacional, só dígitos: 55 + DDD + número.
-  // TODO: substituir o número de exemplo pelo número real antes de publicar.
-  whatsapp: "5500000000000",
+  whatsapp: "5544984263745",
   whatsappMessage: "Olá, André! Vi o codato.dev e quero conversar sobre um projeto.",
   // Deixe null para esconder. Preencha com o e-mail que quer público.
   email: null as string | null,

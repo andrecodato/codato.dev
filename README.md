@@ -23,7 +23,6 @@ Todo o texto mora em `src/content/`. Os componentes só leem esses arquivos.
 O mapa do ecossistema (nós e ligações) fica em `src/components/ecosystem.tsx` e aparece em `/sobre`.
 
 > O e-mail está `null` em `site.ts`, então não aparece no site. Preencha com o endereço que quer público.
-> O número de WhatsApp em `site.ts` é um **placeholder** (`5500000000000`): troque por `55` + DDD + número antes de publicar.
 
 ## Rodar
 
