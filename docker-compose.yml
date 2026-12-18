@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    image: codato-dev:latest
+    container_name: codato-dev
+    restart: unless-stopped
+    ports:
+      # Na rede local: http://<ip-do-host>:8080
+      # Em produção, aponte o cloudflared para este serviço (http://<ip>:8080).
+      - "8080:80"
+    security_opt:
+      - no-new-privileges:true

@@ -1,0 +1,31 @@
+Este site é o meu cartão de visitas, então ele também precisa mostrar como eu trabalho. Aqui vai o que tem por baixo.
+
+## Estático de propósito
+
+O site é escrito em **Next.js 16** com **React 19** e **TypeScript**, mas não existe servidor Node em produção. O `next build` gera uma pasta `out/` com HTML, CSS e JavaScript, e um container **nginx** serve esses arquivos.
+
+Isso tem três vantagens que importam para um portfólio:
+
+- não tem nada para cair, além do próprio nginx;
+- a superfície de ataque é mínima: sem banco, sem API, sem formulário;
+- o mesmo build roda num container no Proxmox do lab, atrás do túnel Cloudflare, ou em qualquer CDN.
+
+## Onde roda
+
+O container foi feito para morar no cluster que eu administro, recebendo tráfego pelo mesmo `cloudflared` que já publica os outros serviços em `*.codato.dev`. Nenhuma porta aberta no firewall. Como o build é só arquivo, ele também sobe em qualquer CDN sem mudar uma linha.
+
+## Design
+
+Tipografia em **Geist** e **Geist Mono**, com **Instrument Serif** em itálico para dar respiro. A cor de destaque é um laranja de sinalização, aquele de etiqueta de equipamento e de cabo de rede que não pode ser desligado. O resto é papel e tinta, com um modo grafite para quem prefere escuro.
+
+As animações de entrada são **CSS puro** (scroll-driven animations): sem biblioteca, e desligadas para quem pede menos movimento no sistema. A troca de tema e a passagem do card para a página do projeto usam a **View Transitions API**, pelo componente `<ViewTransition>` do React.
+
+O mapa do ecossistema na página inicial é um grafo com layout de forças calculado de forma determinística no build, para o HTML estático e o navegador desenharem exatamente a mesma coisa. Depois de carregar, ele só deriva devagar e se afasta do cursor.
+
+## O que não tem
+
+Não tem rastreador, analytics ou cookie. Se você chegou até aqui, eu não sei, e tudo bem.
+
+## Código
+
+O conteúdo (projetos, laboratório, trajetória) mora em arquivos TypeScript tipados, separados dos componentes. Para atualizar o site eu edito dados, não layout.
