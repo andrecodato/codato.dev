@@ -39,23 +39,57 @@ function Brain() {
 function Cluster() {
   return (
     <>
-      {[0, 1, 2].map((n) => (
-        <g key={n} transform={`translate(${26 + n * 66} 14)`}>
-          <rect width="56" height="112" rx="4" {...S} />
-          <text x="6" y="12" fontFamily="var(--font-mono)" fontSize="7.5" fill="currentColor" fillOpacity="0.6">pve{n + 1}</text>
+      {[0, 1, 2, 3].map((n) => (
+        <g key={n} transform={`translate(${12 + n * 56} 14)`}>
+          <rect width="48" height="112" rx="4" {...S} />
+          <text x="6" y="12" fontFamily="var(--font-mono)" fontSize="7" fill="currentColor" fillOpacity="0.6">pve{n + 1}</text>
           {Array.from({ length: 6 }).map((_, k) => {
-            const used = n === 2 ? true : k < (n === 0 ? 2 : 1);
+            const used = n === 2 ? true : k < (n === 0 ? 2 : n === 1 ? 1 : 1);
             return (
-              <g key={k} transform={`translate(6 ${20 + k * 15})`}>
-                <rect width="44" height="10" rx="1.5" {...S} strokeOpacity={used ? 0.8 : 0.25} />
-                <circle cx="38" cy="5" r="1.8" fill={used ? (n === 2 && k === 1 ? "var(--signal)" : "currentColor") : "none"} fillOpacity={used ? 0.85 : 0} />
-                {used && <line x1="5" y1="5" x2={12 + ((k * 7 + n * 5) % 16)} y2="5" {...S} strokeOpacity={0.5} />}
+              <g key={k} transform={`translate(5 ${20 + k * 15})`}>
+                <rect width="38" height="10" rx="1.5" {...S} strokeOpacity={used ? 0.8 : 0.25} />
+                <circle cx="32" cy="5" r="1.8" fill={used ? (n === 2 && k === 1 ? "var(--signal)" : "currentColor") : "none"} fillOpacity={used ? 0.85 : 0} />
+                {used && <line x1="5" y1="5" x2={10 + ((k * 7 + n * 5) % 13)} y2="5" {...S} strokeOpacity={0.5} />}
               </g>
             );
           })}
         </g>
       ))}
       <line x1="10" y1="132" x2="230" y2="132" {...S} strokeOpacity={0.35} />
+    </>
+  );
+}
+
+function Ledger() {
+  // Orçamento → extrato OFX → gráfico de caixa.
+  return (
+    <>
+      <g transform="translate(22 18)">
+        <rect width="86" height="104" rx="4" {...S} />
+        <line x1="10" y1="16" x2="48" y2="16" {...S} strokeOpacity={0.6} />
+        {[0, 1, 2, 3].map((k) => (
+          <g key={k}>
+            <line x1="10" y1={30 + k * 12} x2={k === 3 ? 36 : 64} y2={30 + k * 12} {...S} strokeOpacity={0.35} />
+            <line x1="66" y1={30 + k * 12} x2="76" y2={30 + k * 12} {...S} strokeOpacity={0.6} />
+          </g>
+        ))}
+        <line x1="10" y1="85" x2="76" y2="85" {...S} strokeOpacity={0.35} />
+        <text x="10" y="99" fontFamily="var(--font-mono)" fontSize="9" fill="var(--signal)">R$</text>
+        <line x1="28" y1="96" x2="60" y2="96" stroke="var(--signal)" strokeWidth="2.4" />
+      </g>
+      <g transform="translate(124 24)">
+        <rect width="92" height="32" rx="16" {...S} strokeOpacity={0.6} />
+        <text x="12" y="20" fontFamily="var(--font-mono)" fontSize="8" fill="currentColor" fillOpacity="0.7">extrato.ofx</text>
+        <path d="M66 12h10m0 0-3.5-3.5M76 12l-3.5 3.5M76 20H66m0 0 3.5-3.5M66 20l3.5 3.5" {...S} stroke="var(--signal)" strokeWidth="1.3" />
+      </g>
+      <path d="M108 70h16" {...S} strokeDasharray="3 3" strokeOpacity={0.6} />
+      <circle cx="116" cy="70" r="2.6" fill="var(--signal)" />
+      <g transform="translate(126 116)">
+        {[16, 26, 20, 36].map((h, i) => (
+          <rect key={i} x={i * 14} y={-h} width="9" height={h} rx="1.5" fill={i === 3 ? "var(--signal)" : "none"} stroke={i === 3 ? "none" : "currentColor"} strokeWidth="1.1" />
+        ))}
+        <line x1="-4" y1="0" x2="56" y2="0" {...S} strokeOpacity={0.35} />
+      </g>
     </>
   );
 }
@@ -166,6 +200,7 @@ function Shield() {
 const MAP: Record<Glyph, () => React.ReactElement> = {
   brain: Brain,
   cluster: Cluster,
+  ledger: Ledger,
   blocks: Blocks,
   wave: Wave,
   swarm: Swarm,

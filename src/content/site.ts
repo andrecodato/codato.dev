@@ -4,13 +4,16 @@ export const site = {
   url: "https://codato.dev",
   name: "André Codato",
   fullName: "André Guilherme Cirino Codato",
-  role: "Desenvolvedor, infraestrutura e IA",
+  role: "Infraestrutura e sistemas sob medida",
   description:
-    "André Codato constrói infraestrutura, software e gente. Lidera a reestruturação do InovaTECH, o laboratório de tecnologia da UNIPAR em Umuarama (PR), e segue para a pesquisa e a docência em IA.",
+    "André Codato: infraestrutura, DevOps e sistemas sob medida. Proxmox, Docker, automação e desenvolvimento web — do servidor ao sistema.",
   location: "Umuarama, PR",
   coords: "23°46′S · 53°19′O",
   timezone: "America/Sao_Paulo",
   updated: "dezembro de 2026",
+  // WhatsApp no formato internacional, só dígitos: 55 + DDD + número.
+  whatsapp: "5544984263745",
+  whatsappMessage: "Olá, André! Vi o codato.dev e quero conversar sobre um projeto.",
   // Deixe null para esconder. Preencha com o e-mail que quer público.
   email: null as string | null,
   links: {
@@ -19,33 +22,19 @@ export const site = {
   },
 } as const;
 
+/** Link do WhatsApp com a mensagem pronta. */
+export const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMessage)}`;
+
+// Ordem pensada para quem chega procurando serviço: oferta primeiro, prova logo depois.
 export const nav = [
-  { href: "/#projetos", label: "Projetos", n: "02" },
-  { href: "/#laboratorio", label: "Laboratório", n: "03" },
-  { href: "/#ensino", label: "Ensino", n: "04" },
-  { href: "/#trajetoria", label: "Trajetória", n: "05" },
-  { href: "/notas/", label: "Notas", n: "08" },
+  { href: "/#servicos", label: "Serviços" },
+  { href: "/#cases", label: "Cases" },
+  { href: "/sobre/", label: "Sobre" },
+  { href: "/#contato", label: "Contato" },
 ] as const;
 
-export const now = {
-  updated: "17 dez 2026",
-  items: [
-    { tag: "Lab", text: "Liderando a reestruturação do InovaTECH: rede, cluster, gestão e gente." },
-    { tag: "Código", text: "Evoluindo o Inovabrain: pedidos de infraestrutura, SSO e gamificação." },
-    { tag: "Infra", text: "Monitoração do cluster com InfluxDB + Grafana e firewall OPNsense." },
-    { tag: "Faculdade", text: "Fechando ADS na UNIPAR e escolhendo a pós." },
-    { tag: "Pesquisa", text: "Lendo Roman Yampolskiy sobre risco existencial da IA, como treino para o mestrado." },
-    { tag: "Canal", text: "Renderizando episódios do Nota100% na RX 6700 XT." },
-    { tag: "Maker", text: "Modelando o troféu do lab em OpenSCAD para a Ender 3." },
-  ],
-  paused: "ChromeCluster e IdleCampinho em pausa até as férias.",
-};
-
-export const stats = [
-  { value: "3", unit: "nós", label: "no cluster Proxmox do lab" },
-  { value: "~100", unit: "Chromebooks", label: "num Docker Swarm" },
-  { value: "~80", unit: "jogadores", label: "na comunidade Umucraft" },
-  { value: "10 mil+", unit: "impressões", label: "no post do ChromeCluster" },
-  { value: "147", unit: "commits", label: "no Inovabrain" },
-  { value: "26", unit: "features", label: "documentadas no Umucraft" },
-];
+export const navSecondary = [
+  { href: "/projetos/", label: "Índice de projetos" },
+  { href: "/ensino/", label: "Ensino & pesquisa" },
+  { href: "/notas/", label: "Notas" },
+] as const;

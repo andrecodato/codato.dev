@@ -1,6 +1,6 @@
 # codato.dev
 
-Site pessoal e cartão de visitas do André Codato: projetos, laboratório InovaTECH, ensino, trajetória e notas.
+Site pessoal e cartão de visitas do André Codato: infraestrutura, DevOps e sistemas sob medida, cases, serviços e notas.
 
 **Stack:** Next.js 16 (App Router, export estático) · React 19.3 · TypeScript · Tailwind CSS 4 · MDX · nginx em Docker
 
@@ -12,13 +12,15 @@ Todo o texto mora em `src/content/`. Os componentes só leem esses arquivos.
 
 | Arquivo | O que tem |
 |---|---|
-| `site.ts` | Nome, links, e-mail público, bloco "Agora" e números da home |
-| `projects.ts` | Projetos. `featured: true` ganha card na home e página em `/projetos/<slug>/` |
-| `lab.ts` | Cluster PVE-Inovatech (nós e guests), antes/agora, prioridades e visão do lab |
-| `perfil.ts` | Ensino e pesquisa, trajetória, stack e "Fora do terminal" |
+| `site.ts` | Nome, links, número do WhatsApp, navegação e descrição |
+| `servicos.ts` | Resultados, serviços e processo exibidos na home |
+| `cases.ts` | Textos curtos dos cards de case (problema e o que foi feito) |
+| `projects.ts` | Projetos. `featured: true` ganha card na home; `study` gera a página em `/projetos/<slug>/` |
+| `lab.ts` | Comparativo antes/agora do case PVE-Inovatech |
+| `perfil.ts` | Ensino e pesquisa, trajetória, agora, stack e "Fora do terminal" |
 | `notas.ts` + `notas/*.mdx` | Notas (blog). Crie o `.mdx` e registre a entrada em `notas.ts` |
 
-O mapa do ecossistema da home (nós e ligações) fica em `src/components/ecosystem.tsx`.
+O mapa do ecossistema (nós e ligações) fica em `src/components/ecosystem.tsx` e aparece em `/sobre`.
 
 > O e-mail está `null` em `site.ts`, então não aparece no site. Preencha com o endereço que quer público.
 
@@ -53,8 +55,8 @@ Comando de build `npm run build`, pasta de saída `out`.
 
 ```
 src/
-  app/            rotas (home, /projetos, /projetos/[slug], /notas, /notas/[slug], feed, sitemap, OG)
-  components/     UI: ecossistema, paleta de comandos (Ctrl+K), cluster, cards, glifos
+  app/            rotas (home, /projetos, /projetos/[slug], /sobre, /ensino, /notas, /notas/[slug], feed, sitemap, OG)
+  components/     UI: ecossistema, menu mobile, paleta de comandos (Ctrl+K), cards, glifos
   content/        dados e textos do site
 deploy/           nginx.conf e cabeçalhos de segurança
 ```
@@ -63,5 +65,5 @@ deploy/           nginx.conf e cabeçalhos de segurança
 
 - Tema claro ("papel") e escuro ("grafite"), escolhido pelo sistema ou pelo botão; troca com View Transitions.
 - Animações de entrada em CSS puro (scroll-driven), desligadas com `prefers-reduced-motion`.
-- Paleta de comandos com Ctrl+K, ⌘K ou `/`. No celular ela é o menu.
+- Menu normal no celular; a paleta de comandos com Ctrl+K, ⌘K ou `/` fica como bônus no desktop.
 - Sem analytics, rastreador ou cookie.

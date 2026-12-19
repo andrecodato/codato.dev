@@ -61,8 +61,8 @@ export function ProjectIndex({ limit }: { limit?: number }) {
         </div>
         {list.map((p) => {
           const n = projects.indexOf(p) + 1;
-          const href = p.featured ? `/projetos/${p.slug}/` : p.links?.[0]?.href;
-          const external = !p.featured && !!href;
+          const href = p.study ? `/projetos/${p.slug}/` : p.links?.[0]?.href;
+          const external = !p.study && !!href;
           const Row = (
             <>
               <span className="col-span-1 hidden font-mono text-xs text-mute md:block">{String(n).padStart(2, "0")}</span>

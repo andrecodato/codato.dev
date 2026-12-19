@@ -26,8 +26,9 @@ export const metadata: Metadata = {
   authors: [{ name: site.fullName, url: site.url }],
   creator: site.fullName,
   keywords: [
-    "André Codato", "InovaTECH", "UNIPAR", "Umuarama", "Proxmox", "Next.js", "NestJS",
-    "infraestrutura", "inteligência artificial", "portfólio",
+    "André Codato", "InovaTECH", "UNIPAR", "Umuarama", "Proxmox", "Terraform", "Docker", "DevOps", "CI/CD",
+    "Next.js", "NestJS", "PostgreSQL", "infraestrutura", "automação", "sistemas sob medida", "desenvolvimento web",
+    "consultoria",
   ],
   alternates: {
     canonical: "/",
@@ -60,11 +61,11 @@ const personJsonLd = {
   name: site.fullName,
   alternateName: site.name,
   url: site.url,
-  jobTitle: "Liderança técnica do laboratório InovaTECH",
+  jobTitle: "Desenvolvedor de infraestrutura, DevOps e sistemas sob medida",
   affiliation: { "@type": "CollegeOrUniversity", name: "UNIPAR — Universidade Paranaense" },
   address: { "@type": "PostalAddress", addressLocality: "Umuarama", addressRegion: "PR", addressCountry: "BR" },
   sameAs: [site.links.github, site.links.linkedin],
-  knowsAbout: ["Infraestrutura", "Proxmox", "Desenvolvimento web", "Inteligência artificial", "Ensino de computação"],
+  knowsAbout: ["Infraestrutura", "DevOps", "Proxmox VE", "Terraform", "Docker", "CI/CD", "Infraestrutura como código", "Desenvolvimento web", "Next.js", "NestJS", "PostgreSQL", "Inteligência artificial"],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Pular para o conteúdo
         </a>
         <SiteHeader />
+        <div id="mobile-menu-root" />
         <main id="conteudo" className="flex-1">
           {children}
         </main>
