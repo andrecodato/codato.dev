@@ -10,7 +10,7 @@ export const homeCases = [
   {
     slug: "pve-inovatech",
     problem: "O laboratório rodava em OpenStack sobre hardware doado, difícil de operar e de ensinar.",
-    work: "Cluster Proxmox de três nós com templates, Terraform, monitoramento e túnel Cloudflare — sem abrir porta.",
+    work: "Cluster Proxmox de quatro nós com templates, Terraform, monitoramento e túnel Cloudflare — sem abrir porta.",
   },
   {
     slug: "sistema-de-negocios",

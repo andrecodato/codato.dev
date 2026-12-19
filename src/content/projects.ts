@@ -73,7 +73,7 @@ export const projects: Project[] = [
         { layer: "API", detail: "NestJS 11 + Prisma, JWT, rate limit e helmet" },
         { layer: "Dados", detail: "PostgreSQL 16" },
         { layer: "Provisionamento", detail: "Terraform → Proxmox VE, a partir de um template LXC" },
-        { layer: "Observabilidade", detail: "Prometheus/InfluxDB + Grafana ficam fora; o Brain consome só um resumo" },
+        { layer: "Observabilidade", detail: "Zabbix + Grafana ficam fora; o Brain consome só um resumo" },
       ],
       decisions: [
         "Não existe conta administrativa padrão: o primeiro SYSADMIN nasce de um seed que roda uma vez e nunca sobrescreve senha.",
@@ -89,7 +89,7 @@ export const projects: Project[] = [
     title: "PVE-Inovatech",
     kicker: "O cluster que segura o lab",
     summary:
-      "Substituiu a antiga nuvem OpenStack por três nós Proxmox VE: site do laboratório, Inovabrain, monitoração, túnel Cloudflare, jogos e ambientes de alunos no mesmo cluster.",
+      "Substituiu a antiga nuvem OpenStack por quatro nós Proxmox VE: site do laboratório, Inovabrain, monitoração, túnel Cloudflare, jogos e ambientes de alunos no mesmo cluster.",
     year: "2026",
     status: "ativo",
     areas: ["Infra"],
@@ -99,14 +99,14 @@ export const projects: Project[] = [
     role: "Administra o cluster e a rede do laboratório.",
     metrics: [
       { value: "0", label: "portas abertas para publicar serviço" },
-      { value: "3", label: "nós Proxmox" },
+      { value: "4", label: "nós Proxmox" },
       { value: "1", label: "túnel para todos os serviços públicos" },
     ],
     study: {
       context:
-        "O lab começou numa nuvem OpenStack (Kolla-Ansible multinode) montada em hardware doado: Dell C6100, blades HP BL460c e storage IBM DS3524. Essa fase ficou para trás. Hoje tudo roda num cluster Proxmox de três nós, mais simples de operar e de ensinar.",
+        "O lab começou numa nuvem OpenStack (Kolla-Ansible multinode) montada em hardware doado: Dell C6100, blades HP BL460c e storage IBM DS3524. Essa fase ficou para trás. Hoje tudo roda num cluster Proxmox de quatro nós, mais simples de operar e de ensinar.",
       built: [
-        "Cluster de três nós com storage padronizado em todos eles e um pool separado só para os alunos.",
+        "Cluster de quatro nós com storage padronizado em todos eles e um pool separado só para os alunos.",
         "Template LXC que o Inovabrain clona via Terraform para entregar ambientes sob demanda.",
         "Um único container cloudflared publica os serviços em *.codato.dev sem abrir porta no firewall.",
         "Observabilidade com Zabbix e Grafana, com login no Grafana pela conta do Inovabrain.",
@@ -123,8 +123,6 @@ export const projects: Project[] = [
       ],
     },
   },
-  // TODO(revisar): contexto, papel e decisões deste case foram derivados do
-  // resumo existente do projeto. Confirmar os detalhes antes de divulgar.
   {
     slug: "sistema-de-negocios",
     title: "Sistema de negócios",

@@ -4,7 +4,7 @@ export const agora = {
   items: [
     { tag: "Lab", text: "À frente da reestruturação do InovaTECH: rede, cluster, gestão e equipe." },
     { tag: "Código", text: "Evoluindo o Inovabrain: pedidos de infraestrutura, SSO e gamificação." },
-    { tag: "Infra", text: "Monitoração do cluster com InfluxDB + Grafana e firewall OPNsense." },
+    { tag: "Infra", text: "Monitoração do cluster com Zabbix + Grafana e firewall OPNsense." },
     { tag: "Faculdade", text: "Fechando ADS na UNIPAR e escolhendo a pós." },
     { tag: "Pesquisa", text: "Lendo Roman Yampolskiy sobre risco existencial da IA, como treino para o mestrado." },
     { tag: "Canal", text: "Renderizando episódios do Nota100% na RX 6700 XT." },
@@ -103,7 +103,7 @@ export const stack = [
     items: ["TypeScript", "Next.js", "React 19", "Node.js", "NestJS", "Express", "Astro", "Prisma", "PostgreSQL", "Java", "Python", "Go", "Electron", "Vitest"],
   },
   {
-    group: "Infra & redes",
+    group: "Infra, DevOps & redes",
     items: ["Proxmox VE", "LXC / KVM", "Docker · Compose · Swarm", "Terraform", "GitHub Actions", "nginx", "Cloudflare Tunnel", "OPNsense", "Zabbix", "Grafana", "TrueNAS", "MikroTik", "Debian"],
   },
   {

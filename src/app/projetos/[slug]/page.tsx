@@ -7,7 +7,6 @@ import { caseStudies, getProject } from "@/content/projects";
 import { after, before } from "@/content/lab";
 import { whatsappHref } from "@/content/site";
 import { ProjectGlyph } from "@/components/glyphs";
-import { ClusterMap } from "@/components/cluster-map";
 import { WhatsAppIcon } from "@/components/icons";
 import { Chip, StatusPill } from "@/components/ui";
 
@@ -226,15 +225,6 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
               </div>
             </section>
 
-            <section className="reveal mt-12 border-t border-ink pt-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="label text-signal">O cluster por dentro</h2>
-                <p className="label">3 nós · ambiente real do laboratório</p>
-              </div>
-              <div className="mt-5">
-                <ClusterMap />
-              </div>
-            </section>
             <Link
               href="/projetos/chromecluster/"
               className="group mt-4 flex items-center justify-between gap-4 rounded-2xl border border-line bg-paper-2 px-5 py-4 transition-colors hover:border-ink"

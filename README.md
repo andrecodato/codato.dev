@@ -1,6 +1,6 @@
 # codato.dev
 
-Site pessoal e cartão de visitas do André Codato: infraestrutura e sistemas sob medida, cases, serviços e notas.
+Site pessoal e cartão de visitas do André Codato: infraestrutura, DevOps e sistemas sob medida, cases, serviços e notas.
 
 **Stack:** Next.js 16 (App Router, export estático) · React 19.3 · TypeScript · Tailwind CSS 4 · MDX · nginx em Docker
 
@@ -16,7 +16,7 @@ Todo o texto mora em `src/content/`. Os componentes só leem esses arquivos.
 | `servicos.ts` | Resultados, serviços e processo exibidos na home |
 | `cases.ts` | Textos curtos dos cards de case (problema e o que foi feito) |
 | `projects.ts` | Projetos. `featured: true` ganha card na home; `study` gera a página em `/projetos/<slug>/` |
-| `lab.ts` | Cluster PVE-Inovatech (nós e guests), storage e comparativo antes/agora do case |
+| `lab.ts` | Comparativo antes/agora do case PVE-Inovatech |
 | `perfil.ts` | Ensino e pesquisa, trajetória, agora, stack e "Fora do terminal" |
 | `notas.ts` + `notas/*.mdx` | Notas (blog). Crie o `.mdx` e registre a entrada em `notas.ts` |
 
@@ -56,7 +56,7 @@ Comando de build `npm run build`, pasta de saída `out`.
 ```
 src/
   app/            rotas (home, /projetos, /projetos/[slug], /sobre, /ensino, /notas, /notas/[slug], feed, sitemap, OG)
-  components/     UI: ecossistema, menu mobile, paleta de comandos (Ctrl+K), cluster, cards, glifos
+  components/     UI: ecossistema, menu mobile, paleta de comandos (Ctrl+K), cards, glifos
   content/        dados e textos do site
 deploy/           nginx.conf e cabeçalhos de segurança
 ```

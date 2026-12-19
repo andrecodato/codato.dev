@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
-export const alt = "André Codato: infraestrutura e sistemas sob medida.";
+export const alt = "André Codato: infraestrutura, DevOps e sistemas sob medida.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -41,7 +41,7 @@ export default function OpenGraphImage() {
           <div style={{ display: "flex", fontSize: 38, letterSpacing: -1 }}>
             Infraestrutura e sistemas <span style={{ color: signal }}>sob medida</span>.
           </div>
-          <div style={{ display: "flex", fontSize: 22, color: mute }}>INFRA · AUTOMAÇÃO · SOFTWARE</div>
+          <div style={{ display: "flex", fontSize: 22, color: mute }}>INFRA · DEVOPS · SOFTWARE</div>
         </div>
       </div>
     ),

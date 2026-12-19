@@ -39,17 +39,17 @@ function Brain() {
 function Cluster() {
   return (
     <>
-      {[0, 1, 2].map((n) => (
-        <g key={n} transform={`translate(${26 + n * 66} 14)`}>
-          <rect width="56" height="112" rx="4" {...S} />
-          <text x="6" y="12" fontFamily="var(--font-mono)" fontSize="7.5" fill="currentColor" fillOpacity="0.6">pve{n + 1}</text>
+      {[0, 1, 2, 3].map((n) => (
+        <g key={n} transform={`translate(${12 + n * 56} 14)`}>
+          <rect width="48" height="112" rx="4" {...S} />
+          <text x="6" y="12" fontFamily="var(--font-mono)" fontSize="7" fill="currentColor" fillOpacity="0.6">pve{n + 1}</text>
           {Array.from({ length: 6 }).map((_, k) => {
-            const used = n === 2 ? true : k < (n === 0 ? 2 : 1);
+            const used = n === 2 ? true : k < (n === 0 ? 2 : n === 1 ? 1 : 1);
             return (
-              <g key={k} transform={`translate(6 ${20 + k * 15})`}>
-                <rect width="44" height="10" rx="1.5" {...S} strokeOpacity={used ? 0.8 : 0.25} />
-                <circle cx="38" cy="5" r="1.8" fill={used ? (n === 2 && k === 1 ? "var(--signal)" : "currentColor") : "none"} fillOpacity={used ? 0.85 : 0} />
-                {used && <line x1="5" y1="5" x2={12 + ((k * 7 + n * 5) % 16)} y2="5" {...S} strokeOpacity={0.5} />}
+              <g key={k} transform={`translate(5 ${20 + k * 15})`}>
+                <rect width="38" height="10" rx="1.5" {...S} strokeOpacity={used ? 0.8 : 0.25} />
+                <circle cx="32" cy="5" r="1.8" fill={used ? (n === 2 && k === 1 ? "var(--signal)" : "currentColor") : "none"} fillOpacity={used ? 0.85 : 0} />
+                {used && <line x1="5" y1="5" x2={10 + ((k * 7 + n * 5) % 13)} y2="5" {...S} strokeOpacity={0.5} />}
               </g>
             );
           })}

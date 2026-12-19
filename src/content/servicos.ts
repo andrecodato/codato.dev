@@ -1,10 +1,10 @@
 // Oferta comercial da home: resultados, serviços e processo.
 
 export const resultados = [
-  { label: "Infraestrutura", value: "OpenStack → Proxmox", detail: "3 nós e ambientes entregues via Terraform" },
-  { label: "Reaproveitamento", value: "~100 Chromebooks", detail: "transformados em cluster Docker Swarm" },
+  { label: "Infraestrutura", value: "OpenStack → Proxmox", detail: "4 nós e ambientes entregues via Terraform" },
+  { label: "Publicação segura", value: "0 portas abertas", detail: "serviços publicados por um túnel Cloudflare" },
   { label: "Software", value: "Inovabrain", detail: "provisiona LXC no Proxmox via Terraform" },
-  { label: "Negócio", value: "4 anos no O Porão", detail: "operação, fornecedor, caixa e marca" },
+  { label: "Observabilidade", value: "Zabbix + Grafana", detail: "monitoração do cluster com login via Inovabrain" },
 ] as const;
 
 export const servicos = [
@@ -14,10 +14,10 @@ export const servicos = [
     kicker: "Infraestrutura",
     icon: "infra",
     title: "Infraestrutura e automação",
-    short: "Proxmox, Docker, rede, deploy e monitoramento. Ambientes que se criam sozinhos.",
-    tags: ["Proxmox VE", "Docker", "Terraform", "CI/CD", "Rede"],
+    short: "Proxmox, Docker, rede, deploy e monitoramento. DevOps na prática: ambientes que se criam sozinhos.",
+    tags: ["Proxmox VE", "Docker", "Terraform", "CI/CD", "DevOps", "Rede"],
     lead: "Para quem depende de servidores e quer parar de apagar incêndio.",
-    text: "Coloco a infraestrutura no lugar — virtualização, deploy e monitoramento — e deixo os ambientes repetíveis o bastante para não dependerem de trabalho manual.",
+    text: "Coloco a infraestrutura no lugar com práticas de DevOps — virtualização, infraestrutura como código, deploy e monitoramento — e deixo os ambientes repetíveis o bastante para não dependerem de trabalho manual.",
     items: [
       "Cluster Proxmox VE e virtualização (VMs e containers)",
       "Docker, deploy contínuo e ambientes reproduzíveis",

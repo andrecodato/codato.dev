@@ -60,7 +60,7 @@ export function Hero() {
           <p className="intro mt-6 max-w-xl text-[17px] leading-relaxed text-ink-2" style={{ animationDelay: "380ms" }}>
             Sou desenvolvedor de infraestrutura e software. Responsável pela reestruturação técnica do InovaTECH
             (UNIPAR) — o OpenStack legado virou um cluster Proxmox self-service — e autor do Inovabrain, que cria
-            ambientes automaticamente. Antes disso, 4 anos tocando a operação de um negócio de verdade.
+            ambientes automaticamente.
           </p>
 
           <div className="intro mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: "460ms" }}>
@@ -288,9 +288,9 @@ export function SobreHome() {
 
         <div className="reveal lg:col-span-7">
           <p className="max-w-2xl text-[17px] leading-relaxed text-ink-2">
-            Sou André Codato, desenvolvedor em Umuarama (PR). Responsável pela reestruturação técnica do InovaTECH, o
-            laboratório de tecnologia da UNIPAR, e sócio da hamburgueria O Porão de 2022 a 2026. Estou na reta final
-            de ADS na UNIPAR e estudo risco de IA como caminho para o mestrado e a docência.
+            Sou André Codato, desenvolvedor em Umuarama (PR). Responsável pela reestruturação técnica do InovaTECH
+            (UNIPAR) e autor do Inovabrain, trabalho com infraestrutura, automação e sistemas sob medida, com
+            atendimento remoto.
           </p>
 
           <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">

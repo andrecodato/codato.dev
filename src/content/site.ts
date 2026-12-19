@@ -6,7 +6,7 @@ export const site = {
   fullName: "André Guilherme Cirino Codato",
   role: "Infraestrutura e sistemas sob medida",
   description:
-    "André Codato: infraestrutura e sistemas sob medida. Proxmox, Docker, automação e desenvolvimento web — do servidor ao sistema.",
+    "André Codato: infraestrutura, DevOps e sistemas sob medida. Proxmox, Docker, automação e desenvolvimento web — do servidor ao sistema.",
   location: "Umuarama, PR",
   coords: "23°46′S · 53°19′O",
   timezone: "America/Sao_Paulo",

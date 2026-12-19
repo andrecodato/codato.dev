@@ -13,7 +13,7 @@ const NODES: GNode[] = [
   { id: "unipar", label: "UNIPAR", kind: "hub", note: "Graduação, extensão e o caminho para a docência.", href: "/ensino/" },
   { id: "casa", label: "Homelab", kind: "hub", note: "Ryzen + RX 6700 XT, PowerEdge T410, Raspberry Pi.", href: "/sobre/#fora-do-terminal" },
   { id: "tribo", label: "Comunidades", kind: "hub", note: "Umucraft, IdleCampinho e o grupo do Campinho.", href: "/sobre/#fora-do-terminal" },
-  { id: "pve", label: "PVE-Inovatech", kind: "node", note: "Cluster Proxmox de três nós.", href: "/projetos/pve-inovatech/" },
+  { id: "pve", label: "PVE-Inovatech", kind: "node", note: "Cluster Proxmox de quatro nós.", href: "/projetos/pve-inovatech/" },
   { id: "brain", label: "Inovabrain", kind: "node", note: "Portal do lab: projetos, Kanban e LXC sob demanda.", href: "/projetos/inovabrain/" },
   { id: "chrome", label: "ChromeCluster", kind: "node", note: "~100 Chromebooks num Docker Swarm.", href: "/projetos/chromecluster/" },
   { id: "site", label: "Site do lab", kind: "node", note: "inovatech.unipar.br, com intro em Three.js." },

@@ -10,7 +10,7 @@ import { Chip, SectionHead } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Sobre",
   description:
-    "Trajetória, stack, ecossistema e o que fica fora do terminal: quem é André Codato, desenvolvedor de infraestrutura e sistemas sob medida em Umuarama (PR).",
+    "Trajetória, stack, ecossistema e o que fica fora do terminal: quem é André Codato, desenvolvedor de infraestrutura, DevOps e sistemas sob medida em Umuarama (PR).",
   alternates: { canonical: "/sobre/" },
 };
 
